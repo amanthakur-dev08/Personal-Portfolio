@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090d" />
+  <meta name="description" content="Aman Kumar — Web Developer & B.Tech CS (AI) student at GLA University. Explore React projects, JavaScript apps, AI/ML explorations, and contact links." />
+  <title>Aman Kumar | Web Developer &amp; AI Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress beam -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- Ambient interactive 3D constellation & lightning canvas -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cursor-following ambient radial lighting -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="arch-grid" aria-hidden="true"></div>
+
+  <!-- Minimal Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Aman Kumar Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="nav-logo-grad" x1="4" y1="28" x2="44" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#22d3ee"/>
+                <stop offset="0.55" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+              <filter id="nav-logo-glow" x="-35%" y="-60%" width="170%" height="220%">
+                <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M11 39L24 10L37 39" stroke="#f1f5f9" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 30.5Q24 20.5 42 30.5" stroke="url(#nav-logo-grad)" stroke-width="4.4" stroke-linecap="round" filter="url(#nav-logo-glow)"/>
+            <path d="M10 29Q24 21.8 38 29" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+          </svg>
+        </span>
+        <span id="brand-name">Aman Kumar</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#projects" data-nav="projects">Work</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#stack" data-nav="stack">Stack</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="nav-cta magnetic" id="nav-github" href="https://github.com/amanthakur-dev08" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="menu-wrap">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+          <a href="#home">Home</a>
+          <a href="#projects">Work</a>
+          <a href="#about">About</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+          <a id="mobile-github" href="https://github.com/amanthakur-dev08" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Split Hero -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-copy reveal-immediate">
+          <div class="status-chip">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status">Available for collaborations</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="headline-top">Building sharp web</span>
+            <span class="headline-row">
+              <span id="headline-prefix">products &amp; </span><span class="gradient-text" id="headline-accent">AI tools.</span>
+            </span>
+          </h1>
+
+          <p class="hero-intro" id="hero-intro"></p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#projects">
+              <span>View Projects</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost magnetic" id="hero-github" href="https://github.com/amanthakur-dev08" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost magnetic" href="#contact">
+              <span>Contact</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+
+          <div class="hero-mini-stats">
+            <div class="mini-stat">
+              <strong class="mono-num">4</strong>
+              <span>Live Projects</span>
+            </div>
+            <i aria-hidden="true"></i>
+            <div class="mini-stat">
+              <strong class="mono-num">70+</strong>
+              <span>LeetCode Solved</span>
+            </div>
+            <i aria-hidden="true"></i>
+            <div class="mini-stat">
+              <strong>GLA Univ.</strong>
+              <span>B.Tech CS (AI)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Floating Code Card -->
+        <div class="hero-visual" id="hero-parallax">
+          <div class="hero-aura" aria-hidden="true"></div>
+          <div class="hero-card-3d tilt-card" data-tilt-max="11" id="hero-code-card">
+            <div class="electric-border" aria-hidden="true"></div>
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <div class="code-window depth-1">
+              <div class="window-bar">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="window-file">aman.config.js</span>
+                <span class="window-lang">JS</span>
+              </div>
+              <pre class="code-body" aria-label="Developer profile snippet"><code><span class="ln">01</span><span class="tk-kw">export const</span> <span class="tk-id">dev</span> = {
+<span class="ln">02</span>  <span class="tk-key">name</span>: <span class="tk-str">"Aman Kumar"</span>,
+<span class="ln">03</span>  <span class="tk-key">focus</span>: <span class="tk-str">"Web &amp; AI/ML"</span>,
+<span class="ln">04</span>  <span class="tk-key">campus</span>: <span class="tk-str">"GLA University"</span>,
+<span class="ln">05</span>  <span class="tk-key">stack</span>: [<span class="tk-str">"React"</span>, <span class="tk-str">"JS"</span>, <span class="tk-str">"Java"</span>],
+<span class="ln">06</span>  <span class="tk-key">building</span>: <span class="tk-str">"Startup Project"</span>
+<span class="ln">07</span>};</code></pre>
+            </div>
+
+            <!-- Floating 3D depth badges -->
+            <a class="float-chip chip-leetcode depth-3" id="hero-leetcode-chip" href="https://leetcode.com/u/Aman_Thakur_028/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+              </svg>
+              <span>70+ LeetCode</span>
+            </a>
+
+            <div class="float-chip chip-stack depth-2" aria-hidden="true">
+              <span class="stack-dot"></span>
+              <span>React · Python · Java</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects">
+        <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+        <span>Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- Featured Projects Section (3D Tilt Cards + Layered Depth UI Previews) -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <p class="eyebrow">Selected Work</p>
+        <h2>Projects built with <span class="gradient-text">speed &amp; craft.</span></h2>
+        <p class="section-desc">Interactive web apps and UI clones deployed live on Vercel — hover in 3D, inspect the tools used, open live demos, or jump straight into GitHub.</p>
+      </div>
+
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <!-- Bento Overview & About Section -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <p class="eyebrow">About Me</p>
+        <h2>Meet the builder <span class="gradient-text">behind the code.</span></h2>
+        <p class="section-desc" id="about-lead"></p>
+      </div>
+
+      <!-- High-craft 3-column bento row matching the concept mockup -->
+      <div class="bento-row">
+        <article class="bento-card tilt-card spotlight reveal" data-tilt-max="7">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="bento-top">
+            <div>
+              <span class="bento-label">Education</span>
+              <h3 id="edu-school">GLA University</h3>
+              <p class="bento-sub" id="edu-degree"></p>
+              <p class="bento-muted" id="edu-year"></p>
+            </div>
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10l9-6 9 6"/>
+                <path d="M5 10v8M9 10v8M15 10v8M19 10v8"/>
+                <path d="M3 18h18M2 21h20"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card tilt-card spotlight reveal" data-tilt-max="7" id="bento-leetcode">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="bento-top">
+            <div>
+              <span class="bento-label">Problem Solving</span>
+              <h3>LeetCode · <span class="mono-num" id="leetcode-count">0</span> Solved</h3>
+              <p class="bento-sub">Data Structures &amp; Algorithms in Java</p>
+            </div>
+            <a class="icon-link" id="leetcode-link" href="https://leetcode.com/u/Aman_Thakur_028/" target="_blank" rel="noopener noreferrer" aria-label="Open LeetCode profile">↗</a>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="leetcode-progress"></div>
+            </div>
+            <span class="progress-label mono-num" id="leetcode-meta">70 / 150 goal</span>
+          </div>
+        </article>
+
+        <article class="bento-card tilt-card spotlight reveal" data-tilt-max="7">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="bento-top">
+            <div>
+              <span class="bento-label">Currently Building</span>
+              <h3>Startup Project</h3>
+              <p class="bento-sub">Turning early ideas into a real, working product with modern web &amp; AI tools.</p>
+            </div>
+            <span class="pulse-badge"><i aria-hidden="true"></i>Active</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3 Story / Focus Pillars -->
+      <div class="story-grid" id="story-grid"></div>
+    </section>
+
+    <!-- Core Stack & Interactive Filter -->
+    <section class="section" id="stack">
+      <div class="section-head reveal">
+        <p class="eyebrow">Core Stack</p>
+        <h2>Tools &amp; technologies <span class="gradient-text">I work with.</span></h2>
+        <p class="section-desc">Filter by focus area to explore the languages, frontend tools, and design workflow behind my builds.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category" id="skill-filters">
+        <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All</button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Frontend">Frontend</button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Languages & AI">Languages &amp; AI</button>
+        <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Design">Design</button>
+      </div>
+
+      <div class="skill-grid" id="skill-grid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="section-head reveal">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Let’s build something <span class="gradient-text">memorable.</span></h2>
+        <p class="section-desc">Open to internships, freelance web projects, hackathons, and interesting AI/startup collaborations.</p>
+      </div>
+
+      <div class="contact-grid" id="contact-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark footer-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="foot-logo-grad" x1="4" y1="28" x2="44" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#22d3ee"/>
+                <stop offset="0.55" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <path d="M11 39L24 10L37 39" stroke="#f1f5f9" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 30.5Q24 20.5 42 30.5" stroke="url(#foot-logo-grad)" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M10 29Q24 21.8 38 29" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+          </svg>
+        </span>
+        <span id="footer-name">Aman Kumar</span>
+      </a>
+      <p class="footer-copy">© <span id="footer-year">2026</span> Aman Kumar · Built with HTML, CSS &amp; Vanilla JS</p>
+      <a class="back-top magnetic" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- 3D Project Details Dialog -->
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
